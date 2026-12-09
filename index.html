@@ -33,7 +33,8 @@
   <nav class="toc" aria-label="Projects">
     <a href="#icyplot"><span>01</span>IcyPlot: ice-covered lake heat transfer</a>
     <a href="#cft"><span>02</span>Virtual camber in cross-flow turbines</a>
-    <a href="#airfoil"><span>03</span>Wind tunnel airfoil design &amp; testing</a>
+    <a href="#blade-fea"><span>03</span>FEA of a 3D-printed wind turbine blade root</a>
+    <a href="#airfoil"><span>04</span>Wind tunnel airfoil design &amp; testing</a>
   </nav>
 
   <!-- 01 -->
@@ -114,6 +115,48 @@
   </article>
 
   <!-- 03 -->
+  <article class="project" id="blade-fea">
+    <div class="meta">
+      <span class="num">03</span>
+      <span>Course project · Fall 2026</span>
+      <span>EMA 405, Finite Elements</span>
+    </div>
+    <h2>FEA of a 3D-printed wind turbine blade root</h2>
+
+    <div class="body">
+      <div class="text">
+        <p>WiscWind's blades are 3D-printed PLA, and each one is held to the hub by a small root block and a single pin. Every bit of aerodynamic and centrifugal load goes through that joint, so it's where a blade would break. A beam model treats the root as a perfect fixed support and can't see any of this, so we used Ansys Workbench to check whether the attachment survives the design point (11&nbsp;m/s, 1407&nbsp;RPM), how much overspeed margin it has, and whether the blade is at risk of resonance.</p>
+        <ul class="points">
+          <li>Verified the setup first on a rectangular cantilever: tip deflection matched beam theory to 0.7%, and the rotation-only reactions matched the hand-calculated centrifugal force to 1.4%.</li>
+          <li>Modeled the pin and pocket as remote-displacement and compression-only supports, loaded the blade with BEM thrust and rotation, and ran a mesh convergence study with Richardson extrapolation. The pin hole stress converged to about 27.6&nbsp;MPa; the global maximum sat on a singularity, so we didn't design to it.</li>
+          <li>Found that the blade's offset center of mass turns the centrifugal pull into a moment at the root, so the pin carries 241&nbsp;N, about 3× what the hand calculation assumed. That load path is exactly what a beam model misses.</li>
+          <li>Ran parametric studies on pitch, rotor speed, and attachment geometry. The pin hole reaches the allowable stress only 5% above design speed, and root stub diameter is the one feature that moves the stress by more than 2× (it scales close to <i>D</i><sup>−3</sup>).</li>
+          <li>Pre-stressed modal analysis and a Campbell diagram put the first mode at 63.9&nbsp;Hz, just inside the 3P band. A modal analysis of the blade at rest would have called it safe.</li>
+        </ul>
+        <p class="credit">With <a href="https://www.linkedin.com/in/arlo-gaskill-742187329/">Arlo Gaskill</a>.</p>
+        <p class="tags"><span>Ansys Workbench</span><span>Static structural</span><span>Modal analysis</span><span>Mesh convergence</span><span>Parametric studies</span></p>
+        <p class="actions">
+          <a href="Bloch_Gaskill_EMA405_report.pdf">Read the report (PDF)</a>
+        </p>
+      </div>
+      <div class="media stack">
+        <figure>
+          <video src="images/blade-equiv_stress.mp4" poster="images/blade-equiv_stress-poster.jpg" autoplay muted loop playsinline aria-label="Von Mises stress at the blade root and pin hole at the design point"></video>
+          <figcaption>Von Mises stress at the root and pin hole at the design point.</figcaption>
+        </figure>
+        <figure>
+          <video src="images/blade-mode1.mp4" poster="images/blade-mode1-poster.jpg" autoplay muted loop playsinline aria-label="First bending mode of the pre-stressed blade"></video>
+          <figcaption>First mode of the pre-stressed blade, 63.9&nbsp;Hz.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/blade-mesh-root.jpg" alt="Quadratic tetrahedral mesh refined around the root block and pin hole" loading="lazy">
+          <figcaption>Quadratic tet mesh, refined at the root block and pin hole.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+  
+  <!-- 04 -->
   <article class="project" id="airfoil">
     <div class="meta">
       <span class="num">03</span>
